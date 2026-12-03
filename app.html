@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZAGA · Administración</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/inventario-productos.css">
+  <link rel="stylesheet" href="css/editar-producto.css">
+  <link rel="stylesheet" href="css/categorias.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a href="app.html" class="header__logo"><img src="img/logozaga.png" alt="ZAGA"></a>
+      <div class="header__right"><span class="header__section">Taller creativo / Administración</span><button class="btn btn--outline" type="button" id="cerrarSesion">Cerrar sesión</button></div>
+    </div>
+  </header>
+  <nav class="nav">
+    <a href="#productos">Productos</a>
+    <a href="#categorias">Categorías</a>
+    <a href="#pedidos">Pedidos</a>
+    <a href="tienda.html">Ver tienda</a>
+  </nav>
+
+  <main class="main">
+    <section class="container" id="vista-productos" hidden>
+      <h1 class="title">Productos</h1>
+      <p class="subtitle">Administra los detalles que hacen únicos tus productos.</p>
+      <div class="toolbar">
+        <label class="search" for="searchInput">
+          <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <input type="search" id="searchInput" placeholder="Buscar por nombre o categoría" autocomplete="off">
+        </label>
+        <div class="toolbar__actions"><a class="btn btn--primary btn--link" href="#producto">+ Nuevo producto</a></div>
+      </div>
+      <p class="meta" id="countText"></p>
+      <div class="table-card">
+        <table class="table">
+          <thead><tr><th>Imagen</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Estado</th><th>Editar</th><th>Eliminar</th></tr></thead>
+          <tbody id="productsBody"></tbody>
+        </table>
+        <p class="empty" id="emptyState" hidden>No se encontraron productos.</p>
+      </div>
+    </section>
+
+    <section class="container" id="vista-producto" hidden>
+      <p class="breadcrumb"><a href="#productos">Productos</a></p>
+      <h1 class="title" id="formTitle">Nuevo producto</h1>
+      <form class="form" id="productForm" novalidate>
+        <div class="form__grid">
+          <section class="card">
+            <h2 class="card__title">Información del producto</h2>
+            <div class="field">
+              <label class="label" for="imagen">URL de la imagen</label>
+              <div class="upload">
+                <img class="upload__thumb" id="previewImg" src="img/iconoimg.png" alt="Vista previa">
+                <div class="upload__info"><input class="control" type="url" id="imagen" name="imagen" placeholder="https://..."></div>
+              </div>
+              <p class="field__error" data-error="imagen" hidden></p>
+            </div>
+        <div class="field">
+          <label class="label" for="nombre">Nombre del producto</label>
+          <input class="control" type="text" id="nombre" name="nombre" >
+          <p class="field__error" data-error="nombre" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="idCategoria">Categoría</label>
+          <div class="select"><select class="control" id="idCategoria" name="idCategoria"></select></div>
+          <p class="field__error" data-error="idCategoria" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="descripcion">Descripción</label>
+          <textarea class="control" id="descripcion" name="descripcion" rows="3"></textarea>
+          <p class="field__error" data-error="descripcion" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="precio">Precio (COP)</label>
+          <input class="control" type="text" id="precio" name="precio" inputmode="numeric" placeholder="Ej. 45000">
+          <p class="field__error" data-error="precio" hidden></p>
+        </div>
+          </section>
+          <aside class="side">
+            <section class="card card--side">
+              <h2 class="card__title">Configuración</h2>
+              <div class="field">
+                <label class="label" for="configuracion">Configuración</label>
+                <textarea class="control" id="configuracion" name="configuracion" rows="3" placeholder="Ej. verde con manchas azules"></textarea>
+                <p class="field__error" data-error="configuracion" hidden></p>
+              </div>
+              <div class="field field--last">
+                <label class="label" for="estado">Estado</label>
+                <div class="select"><select class="control" id="estado" name="estado">
+                  <option value="disponible">Disponible</option>
+                  <option value="agotado">Agotado</option>
+                </select></div>
+                <p class="field__error" data-error="estado" hidden></p>
+              </div>
+            </section>
+          </aside>
+        </div>
+        <p class="field__error" data-error="general" role="alert" hidden></p>
+        <div class="form__actions">
+          <a class="btn btn--outline btn--link" href="#productos">Cancelar</a>
+          <button class="btn btn--primary" type="submit">Guardar producto</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="container" id="vista-categorias" hidden>
+      <h1 class="title">Categorías</h1>
+      <p class="subtitle">Administra las categorías disponibles para tus productos.</p>
+      <div class="category-card">
+        <form id="categoryForm" novalidate>
+          <label for="nombreCategoria">Nombre de la categoría</label>
+          <div class="category-form__row">
+            <input id="nombreCategoria" name="nombre" type="text" placeholder="Ej. Accesorios" autocomplete="off">
+            <button class="btn btn--primary" id="saveCategory" type="submit">Agregar categoría</button>
+            <button class="btn btn--outline" id="cancelEdit" type="button" hidden>Cancelar</button>
+          </div>
+          <p class="category-message" data-error="nombre" hidden></p>
+          <p class="category-message" data-error="general" role="alert" hidden></p>
+        </form>
+      </div>
+      <div class="category-card category-list">
+        <h2>Categorías registradas</h2>
+        <ul id="categoryItems"></ul>
+        <p class="category-empty" id="emptyCategories" hidden>No hay categorías registradas.</p>
+      </div>
+    </section>
+
+    <section class="container" id="vista-pedidos" hidden>
+      <h1 class="title">Pedidos</h1>
+      <div id="pedidosLista"></div>
+      <p class="category-empty" id="sinPedidos" hidden>Todavía no hay pedidos.</p>
+    </section>
+  </main>
+
+  <div class="modal" id="deleteModal" hidden>
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 class="modal__title" id="modalTitle">¿Eliminar producto?</h2>
+      <div class="modal__product">
+        <img id="modalImg" src="img/iconoimg.png" alt="">
+        <div><strong id="modalName"></strong><span id="modalInfo"></span></div>
+      </div>
+      <p class="modal__warning">Esta acción no se puede deshacer.</p>
+      <div class="modal__actions">
+        <button class="btn btn--outline" type="button" data-close>Cancelar</button>
+        <button class="btn btn--danger" type="button" id="confirmDelete">Eliminar</button>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer__inner"><span>ZAGA</span></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/pages/app.page.js"></script>
+</body>
+</html>

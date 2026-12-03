@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZAGA · Tienda</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/editar-producto.css">
+  <link rel="stylesheet" href="css/categorias.css">
+  <link rel="stylesheet" href="css/tienda.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a href="tienda.html" class="header__logo"><img src="img/logozaga.png" alt="ZAGA"></a>
+      <div class="header__right"><button class="btn btn--primary" type="button" id="abrirCarrito">Carrito (<span id="carritoCuenta">0</span>)</button></div>
+    </div>
+  </header>
+  <main class="main">
+    <div class="container">
+      <h1 class="title">Hecho a tu manera</h1>
+      <p class="subtitle">Productos personalizados ZAGA.</p>
+      <div class="catalogo" id="catalogo"></div>
+      <p class="category-empty" id="sinProductos" hidden>Todavía no hay productos.</p>
+    </div>
+  </main>
+
+  <aside class="carrito" id="carrito" aria-label="Carrito de compras" hidden>
+    <div class="carrito__top">
+      <h2>Tu carrito</h2>
+      <button class="btn btn--outline" type="button" id="cerrarCarrito">Cerrar</button>
+    </div>
+    <p id="carritoVacio">Tu carrito está vacío.</p>
+    <ul class="carrito__items" id="carritoItems"></ul>
+    <p class="carrito__total">Total: <strong id="carritoTotal"></strong></p>
+
+    <form id="compraForm" novalidate hidden>
+      <h3>Tus datos</h3>
+        <div class="field">
+          <label class="label" for="nombres">Nombres</label>
+          <input class="control" type="text" id="nombres" name="nombres" >
+          <p class="field__error" data-error="nombres" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="apellidos">Apellidos</label>
+          <input class="control" type="text" id="apellidos" name="apellidos" >
+          <p class="field__error" data-error="apellidos" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="correo">Correo</label>
+          <input class="control" type="email" id="correo" name="correo" >
+          <p class="field__error" data-error="correo" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="telefono">Número de teléfono</label>
+          <input class="control" type="tel" id="telefono" name="telefono" >
+          <p class="field__error" data-error="telefono" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="direccion">Dirección de entrega</label>
+          <input class="control" type="text" id="direccion" name="direccion" >
+          <p class="field__error" data-error="direccion" hidden></p>
+        </div>
+      <p class="field__error" data-error="productos" role="alert" hidden></p>
+      <p class="field__error" data-error="general" role="alert" hidden></p>
+      <button class="btn btn--primary" type="submit">Comprar</button>
+    </form>
+  </aside>
+  <footer class="footer">
+    <div class="footer__inner"><span>ZAGA</span></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/pages/tienda.page.js"></script>
+</body>
+</html>

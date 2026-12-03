@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZAGA · Ingreso</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/editar-producto.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a href="index.html" class="header__logo"><img src="img/logozaga.png" alt="ZAGA"></a>
+      <div class="header__right"><a class="header__section" href="tienda.html">Ver tienda</a></div>
+    </div>
+  </header>
+  <main class="main">
+    <div class="container auth">
+      <p class="auth__ok" id="exito" hidden>Cuenta creada. Ya puedes iniciar sesión.</p>
+
+      <form class="card" id="loginForm" novalidate>
+        <h1 class="card__title">Iniciar sesión</h1>
+        <div class="field">
+          <label class="label" for="correo">Correo</label>
+          <input class="control" type="email" id="correo" name="correo" autocomplete="username">
+          <p class="field__error" data-error="correo" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="contrasena">Contraseña</label>
+          <input class="control" type="password" id="contrasena" name="contrasena" autocomplete="current-password">
+          <p class="field__error" data-error="contrasena" hidden></p>
+        </div>
+        <p class="field__error" data-error="general" role="alert" hidden></p>
+        <button class="btn btn--primary" type="submit">Entrar</button>
+        <button class="auth__link" type="button" id="irRegistro">Registrar un administrador</button>
+      </form>
+
+      <form class="card" id="registroForm" novalidate hidden>
+        <h1 class="card__title">Registro de administrador</h1>
+        <div class="field">
+          <label class="label" for="r-nombres">Nombres</label>
+          <input class="control" type="text" id="r-nombres" name="nombres" >
+          <p class="field__error" data-error="nombres" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="r-apellidos">Apellidos</label>
+          <input class="control" type="text" id="r-apellidos" name="apellidos" >
+          <p class="field__error" data-error="apellidos" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="r-telefono">Teléfono (opcional)</label>
+          <input class="control" type="tel" id="r-telefono" name="telefono" >
+          <p class="field__error" data-error="telefono" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="r-direccion">Dirección (opcional)</label>
+          <input class="control" type="text" id="r-direccion" name="direccion" >
+          <p class="field__error" data-error="direccion" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="r-correo">Correo</label>
+          <input class="control" type="email" id="r-correo" name="correo" >
+          <p class="field__error" data-error="correo" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="r-contrasena">Contraseña</label>
+          <input class="control" type="password" id="r-contrasena" name="contrasena" autocomplete="new-password">
+          <p class="field__error" data-error="contrasena" hidden></p>
+        </div>
+        <p class="field__error" data-error="general" role="alert" hidden></p>
+        <button class="btn btn--primary" type="submit">Registrarme</button>
+        <button class="auth__link" type="button" id="irLogin">Ya tengo cuenta</button>
+      </form>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer__inner"><span>ZAGA</span></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/pages/auth.page.js"></script>
+</body>
+</html>
